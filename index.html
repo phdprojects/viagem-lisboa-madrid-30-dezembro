@@ -21,6 +21,13 @@
 .actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px}.validate{border:0;border-radius:999px;background:var(--accent);color:#fff;padding:14px 24px;font:inherit;font-weight:900;cursor:pointer;min-width:150px}.validate:active{transform:scale(.98)}.stop.done .validate{background:var(--green)}.status{font-weight:850;color:var(--green)}
 .summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.cost{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}.cost .label{color:var(--muted);font-weight:800}.cost .value{font-size:40px;font-weight:950;letter-spacing:-.04em;margin:8px 0}.total{background:var(--accent);color:white;border-color:var(--accent)}.total .label{color:#cfe0ff}.note{background:white;border:1px dashed #b9c7dd;border-radius:18px;padding:18px;color:var(--muted);margin-top:18px}
 footer{color:var(--muted);text-align:center;padding:34px 10px 0;font-size:15px}
+.bank-scene{perspective:1400px;margin:8px 0 30px}.bank-card{position:relative;width:min(100%,720px);aspect-ratio:1.586/1;margin:0 auto;cursor:pointer;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.75,.25,1);filter:drop-shadow(0 28px 38px rgba(10,35,80,.28));animation:float 5s ease-in-out infinite}.bank-card.flipped{transform:rotateY(180deg)}@keyframes float{0%,100%{translate:0 0}50%{translate:0 -8px}}
+.bank-face{position:absolute;inset:0;border-radius:30px;padding:clamp(22px,5vw,42px);color:white;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:radial-gradient(circle at 88% 8%,rgba(125,211,252,.55),transparent 28%),radial-gradient(circle at 8% 105%,rgba(52,211,153,.35),transparent 34%),linear-gradient(135deg,#071a3d,#123a7a 58%,#1769aa)}
+.bank-face:after{content:"";position:absolute;width:520px;height:520px;border:1px solid rgba(255,255,255,.18);border-radius:50%;right:-260px;bottom:-330px;box-shadow:0 0 0 48px rgba(255,255,255,.035),0 0 0 96px rgba(255,255,255,.025)}
+.bank-back{transform:rotateY(180deg);background:radial-gradient(circle at 10% 0,rgba(125,211,252,.45),transparent 30%),linear-gradient(135deg,#0b2c5f,#123a7a 55%,#0f766e)}
+.bank-top,.bank-bottom,.bank-row{display:flex;justify-content:space-between;align-items:center;gap:18px;position:relative;z-index:1}.bank-brand{font-weight:950;letter-spacing:.16em;font-size:clamp(13px,2.5vw,17px)}.bank-type{opacity:.78;font-weight:750}.chip{width:58px;height:42px;border-radius:9px;background:linear-gradient(135deg,#f8e7a1,#d6ad45);position:relative;box-shadow:inset 0 0 0 1px rgba(90,60,0,.25)}.chip:before,.chip:after{content:"";position:absolute;background:rgba(90,60,0,.35)}.chip:before{left:0;right:0;top:50%;height:1px}.chip:after{top:0;bottom:0;left:50%;width:1px}.contactless{font-size:34px;transform:rotate(90deg);opacity:.9}
+.bank-route{position:relative;z-index:1;margin-top:clamp(22px,5vw,44px);font-size:clamp(30px,7vw,56px);font-weight:950;letter-spacing:-.045em;line-height:1}.bank-number{position:relative;z-index:1;margin-top:18px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;font-size:clamp(15px,3.4vw,24px)}.bank-bottom{position:absolute;left:clamp(22px,5vw,42px);right:clamp(22px,5vw,42px);bottom:clamp(20px,4vw,34px);font-size:clamp(13px,2.7vw,17px)}.bank-label{opacity:.68;text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:900}.bank-value{font-weight:900;margin-top:2px}.tap{text-align:center;color:var(--muted);font-size:14px;margin-top:12px;font-weight:750}
+.analysis{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;position:relative;z-index:1;margin-top:20px}.analysis div{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:13px 15px;backdrop-filter:blur(8px)}.analysis b{display:block;font-size:clamp(19px,4vw,28px);line-height:1.1}.analysis span{opacity:.75;font-size:13px;font-weight:750}.stripe{height:42px;background:rgba(0,0,0,.42);margin:-8px -42px 18px;position:relative;z-index:1}
 @media(max-width:640px){body{font-size:17px}.wrap{padding:18px 14px 44px}.tabs{top:8px}.tab{font-size:15px;padding:12px 4px}.route{display:block}.timeline{margin-left:8px;padding-left:28px}.stop{padding:20px}.stop:before{left:-36px}.edit-grid,.summary-grid{grid-template-columns:1fr}h3{font-size:25px}.validate{width:100%}}
 </style>
 </head>
@@ -31,6 +38,29 @@ footer{color:var(--muted);text-align:center;padding:34px 10px 0;font-size:15px}
 <h1>Lisboa → Madrid</h1>
 <p class="sub">Plano simples, sem pressa. Paragens claras, criança a comer devagar e bateria suficiente para chegar descansado.</p>
 </header>
+<section class="bank-scene" aria-label="Cartão da viagem. Toca para virar.">
+<div class="bank-card" id="bankCard" role="button" tabindex="0" aria-label="Virar cartão da viagem">
+<div class="bank-face">
+<div class="bank-top"><div class="bank-brand">&lt;/&gt; GONALDO</div><div class="bank-type">TRAVEL · EV</div></div>
+<div class="bank-row" style="margin-top:24px"><div class="chip"></div><div class="contactless">)))</div></div>
+<div class="bank-route">LISBOA → MADRID</div>
+<div class="bank-number">30 12 · 758 KM · 01:00</div>
+<div class="bank-bottom"><div><div class="bank-label">Saída</div><div class="bank-value">30 DEZ · 17:00</div></div><div><div class="bank-label">Bateria</div><div class="bank-value">100%</div></div><div><div class="bank-label">Total</div><div class="bank-value">€ <span id="cardTotal">103,20</span></div></div></div>
+</div>
+<div class="bank-face bank-back">
+<div class="stripe"></div>
+<div class="bank-top"><div class="bank-brand">ANÁLISE DA VIAGEM</div><div class="bank-type">2 LADOS</div></div>
+<div class="analysis">
+<div><span>Distância ida</span><b>758 km</b></div><div><span>Chegada Madrid</span><b>01:00</b></div>
+<div><span>Badajoz</span><b>356 km</b></div><div><span>Mérida</span><b>+177 km</b></div>
+<div><span>Carga Mérida</span><b>10% → 95%</b></div><div><span>Chegada bateria</span><b>40–50%</b></div>
+<div><span>Eletricidade</span><b>≈ €65–70</b></div><div><span>Portagens</span><b>€38,20</b></div>
+</div>
+<div class="bank-bottom"><div><div class="bank-label">Volta</div><div class="bank-value">2 JAN · 17:00/18:00</div></div><div><div class="bank-label">Ritmo</div><div class="bank-value">SEM PRESSA</div></div></div>
+</div>
+</div>
+<div class="tap">Toca no cartão para virar · frente rota · verso análise</div>
+</section>
 <nav class="tabs" aria-label="Abas da viagem">
 <button class="tab active" data-tab="ida">Ida</button>
 <button class="tab" data-tab="volta">Volta</button>
@@ -131,6 +161,13 @@ document.querySelectorAll('[data-cost]').forEach(input=>input.addEventListener('
  state.costs=state.costs||{};state.costs[input.dataset.cost]=input.value;save();updateCosts();
 }));
 updateCosts();
+const bankCard=document.getElementById('bankCard');
+function flipCard(){bankCard.classList.toggle('flipped')}
+bankCard.addEventListener('click',flipCard);
+bankCard.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flipCard()}});
+const cardTotal=document.getElementById('cardTotal');
+new MutationObserver(()=>cardTotal.textContent=document.getElementById('totalViagem').textContent).observe(document.getElementById('totalViagem'),{childList:true});
+cardTotal.textContent=document.getElementById('totalViagem').textContent;
 </script>
 </body>
 </html>
