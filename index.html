@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Viagem Lisboa → Madrid · 30 dezembro</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#14213d;--muted:#667085;--accent:#123a7a;--soft:#eaf0fa;--green:#168a4c;--line:#dbe2ee;--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:18px;line-height:1.5}
+.wrap{max-width:880px;margin:0 auto;padding:28px 18px 56px}header{padding:28px 4px 20px}.eyebrow{color:var(--accent);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px}h1{font-size:clamp(38px,8vw,68px);line-height:1.02;margin:10px 0 12px;letter-spacing:-.04em}.sub{color:var(--muted);font-size:20px;max-width:680px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#e9edf4;padding:6px;border-radius:999px;position:sticky;top:12px;z-index:5;box-shadow:0 10px 30px rgba(18,58,122,.10)}
+.tab{border:0;background:transparent;padding:14px 8px;border-radius:999px;font:inherit;font-weight:800;color:var(--muted);cursor:pointer}.tab.active{background:var(--accent);color:white}
+.panel{display:none;padding-top:28px}.panel.active{display:block}.route{display:flex;justify-content:space-between;gap:16px;align-items:end;margin:8px 2px 22px}.route h2{font-size:34px;margin:0;letter-spacing:-.03em}.route p{margin:4px 0 0;color:var(--muted)}
+.timeline{position:relative;margin-left:18px;padding-left:34px}.timeline:before{content:"";position:absolute;left:9px;top:18px;bottom:18px;width:3px;background:linear-gradient(var(--accent),#9db9e6);border-radius:99px}
+.stop{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin:0 0 18px;box-shadow:0 10px 30px rgba(20,33,61,.05)}
+.stop:before{content:"";position:absolute;left:-42px;top:28px;width:19px;height:19px;border-radius:50%;background:white;border:5px solid var(--accent);z-index:1}
+.stop.done{border-color:#bfe5cf;background:#f4fbf7}.stop.done:before{background:var(--green);border-color:var(--green);box-shadow:0 0 0 5px #dff3e8}
+.kicker{font-size:13px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}h3{font-size:28px;line-height:1.15;margin:6px 0 10px;letter-spacing:-.025em}.meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.pill{background:var(--soft);color:var(--accent);border-radius:999px;padding:7px 12px;font-weight:750;font-size:15px}
+.details{color:#344054}.details li{margin:7px 0}.timer{background:#fff8e6;border:1px solid #f2dfae;border-radius:16px;padding:16px;margin-top:16px}.timer strong{display:block;font-size:20px}
+.edit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}label{font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}input,textarea{width:100%;margin-top:6px;border:1px solid var(--line);border-radius:12px;padding:12px 13px;font:inherit;font-size:17px;background:#fbfcfe;color:var(--ink)}textarea{min-height:74px;resize:vertical}
+.actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px}.validate{border:0;border-radius:999px;background:var(--accent);color:#fff;padding:14px 24px;font:inherit;font-weight:900;cursor:pointer;min-width:150px}.validate:active{transform:scale(.98)}.stop.done .validate{background:var(--green)}.status{font-weight:850;color:var(--green)}
+.summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.cost{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}.cost .label{color:var(--muted);font-weight:800}.cost .value{font-size:40px;font-weight:950;letter-spacing:-.04em;margin:8px 0}.total{background:var(--accent);color:white;border-color:var(--accent)}.total .label{color:#cfe0ff}.note{background:white;border:1px dashed #b9c7dd;border-radius:18px;padding:18px;color:var(--muted);margin-top:18px}
+footer{color:var(--muted);text-align:center;padding:34px 10px 0;font-size:15px}
+@media(max-width:640px){body{font-size:17px}.wrap{padding:18px 14px 44px}.tabs{top:8px}.tab{font-size:15px;padding:12px 4px}.route{display:block}.timeline{margin-left:8px;padding-left:28px}.stop{padding:20px}.stop:before{left:-36px}.edit-grid,.summary-grid{grid-template-columns:1fr}h3{font-size:25px}.validate{width:100%}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+<div class="eyebrow">30 dezembro · elétrico · família</div>
+<h1>Lisboa → Madrid</h1>
+<p class="sub">Plano simples, sem pressa. Paragens claras, criança a comer devagar e bateria suficiente para chegar descansado.</p>
+</header>
+<nav class="tabs" aria-label="Abas da viagem">
+<button class="tab active" data-tab="ida">Ida</button>
+<button class="tab" data-tab="volta">Volta</button>
+<button class="tab" data-tab="resumo">Resumo de Custos</button>
+</nav>
+
+<section id="ida" class="panel active">
+<div class="route"><div><h2>Ida · 30 dezembro</h2><p>Laranjeiro e Feijó → Badajoz → Mérida → Madrid</p></div><strong>758 km</strong></div>
+<div class="timeline" id="timeline-ida"></div>
+</section>
+
+<section id="volta" class="panel">
+<div class="route"><div><h2>Volta · 2 janeiro</h2><p>Madrid → Mérida → Badajoz → Laranjeiro e Feijó</p></div><strong>758 km</strong></div>
+<div class="timeline" id="timeline-volta"></div>
+</section>
+
+<section id="resumo" class="panel">
+<div class="route"><div><h2>Resumo de Custos</h2><p>Valores editáveis. O total atualiza automaticamente.</p></div></div>
+<div class="summary-grid">
+<div class="cost"><div class="label">Portagens A-6 · ida</div><div class="value">€ <span data-out="portagemIda">19,10</span></div><label>Valor (€)<input type="number" step="0.01" min="0" data-cost="portagemIda" value="19.10"></label></div>
+<div class="cost"><div class="label">Portagens A-6 · volta</div><div class="value">€ <span data-out="portagemVolta">19,10</span></div><label>Valor (€)<input type="number" step="0.01" min="0" data-cost="portagemVolta" value="19.10"></label></div>
+<div class="cost"><div class="label">Carregamento · ida</div><div class="value">€ <span data-out="cargaIda">32,50</span></div><label>Estimativa 30–35 €<input type="number" step="0.01" min="0" data-cost="cargaIda" value="32.50"></label></div>
+<div class="cost"><div class="label">Carregamento · volta</div><div class="value">€ <span data-out="cargaVolta">32,50</span></div><label>Estimativa igual<input type="number" step="0.01" min="0" data-cost="cargaVolta" value="32.50"></label></div>
+<div class="cost"><div class="label">Eletricidade total</div><div class="value">€ <span id="totalEletricidade">65,00</span></div><p>Referência do plano: cerca de 70 €.</p></div>
+<div class="cost"><div class="label">Portagens total</div><div class="value">€ <span id="totalPortagens">38,20</span></div><p>19,10 € por sentido.</p></div>
+<div class="cost total" style="grid-column:1/-1"><div class="label">Total estimado da viagem</div><div class="value">€ <span id="totalViagem">103,20</span></div><p>Eletricidade + portagens. Ajusta os campos no local.</p></div>
+</div>
+<div class="note"><strong>Nota Mérida:</strong> carregar de 10% até 95%, cerca de 65 kWh a 0,42 €/kWh = 27,30 €. O intervalo prático indicado é 27–30 € nessa paragem.</div>
+</section>
+<footer>Dados. Modelo. Decisão.<br>Edita horários e valores diretamente nesta página. As alterações ficam guardadas neste telemóvel.</footer>
+</main>
+<script>
+const stops={
+ida:[
+{n:'Paragem 1 · Saída',title:'Laranjeiro e Feijó',time:'30 dezembro · 17:00',distance:'Início',battery:'100%',details:['Sair com bateria cheia.','Confirmar água, snacks, casacos e carregador do telemóvel.'],note:'Ritmo calmo desde o início.'},
+{n:'Paragem 2 · Jantar + carga',title:'Supercharger Monestir de Badajoz',time:'20:30 · hora de Portugal',distance:'356 km',battery:'Carga rápida 10–15 min',details:['Restaurante La Ponderosa, aberto 24 horas na A-66.','Primeiro jantar. Depois carga rápida de 10 a 15 minutos.'],timer:'Temporizador máximo do jantar: 50 minutos',timerDetails:'25 min criança a comer devagar · 10 min beber água · 15 min digestão e partir sem pressa.',note:'Não apressar a criança para ganhar poucos minutos.'},
+{n:'Paragem 3 · Carga principal',title:'Supercharger Mérida · Calle las Palmas',time:'22:30 · hora de Espanha',distance:'+177 km',battery:'10% → 95%',details:['Junto ao restaurante Vía de la Plata.','Restaurante fecha às 23:00.','Cerca de 65 kWh a 0,42 €/kWh: 27–30 €.'],note:'Se o restaurante estiver a fechar, priorizar carga e descanso curto.'},
+{n:'Paragem 4 · Chegada',title:'Madrid',time:'01:00 · hora de Espanha',distance:'+225 km',battery:'40–50%',details:['Chegar com margem confortável.','Validar chegada e descansar.'],note:'Objetivo cumprido sem stress.'}
+],
+volta:[
+{n:'Paragem 1 · Saída',title:'Madrid',time:'2 janeiro · 17:00 ou 18:00',distance:'Início',battery:'Carregar antes de sair',details:['Escolher 17:00 para margem maior ou 18:00 se o dia estiver calmo.','Confirmar bateria, água e jantar da criança.'],note:'Mesma rota, lógica invertida.'},
+{n:'Paragem 2 · Jantar + carga',title:'Supercharger Mérida · Calle las Palmas',time:'Jantar · ajustar no local',distance:'225 km',battery:'Carga principal',details:['Restaurante Vía de la Plata, junto ao Supercharger.','Jantar e carregar com calma.','Confirmar horário de fecho no dia.'],timer:'Temporizador máximo do jantar: 50 minutos',timerDetails:'25 min comer devagar · 10 min água · 15 min digestão.',note:'Paragem principal da volta.'},
+{n:'Paragem 3 · Pausa + carga',title:'Supercharger Monestir de Badajoz',time:'Ajustar no local',distance:'+177 km',battery:'Carga rápida 10–15 min',details:['La Ponderosa aberto 24 horas na A-66.','Pausa, casa de banho, água e carga rápida se necessário.'],note:'Só o tempo necessário, sem pressa.'},
+{n:'Paragem 4 · Chegada',title:'Laranjeiro e Feijó',time:'Ajustar no local',distance:'+356 km',battery:'Margem segura',details:['Chegar a casa e validar a viagem.'],note:'Fim da viagem.'}
+]};
+const storeKey='viagem-lisboa-madrid-30-dezembro-v1';
+let state={};try{state=JSON.parse(localStorage.getItem(storeKey)||'{}')}catch(e){state={}}
+function save(){try{localStorage.setItem(storeKey,JSON.stringify(state))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(direction){
+ const box=document.getElementById('timeline-'+direction);
+ box.innerHTML=stops[direction].map((s,i)=>{
+  const id=direction+'-'+i, saved=state[id]||{};
+  const time=saved.time??s.time, value=saved.value??'', note=saved.note??s.note, done=!!saved.done, doneAt=saved.doneAt||'';
+  return `<article class="stop ${done?'done':''}" data-stop="${id}">
+   <div class="kicker">${esc(s.n)}</div><h3>${esc(s.title)}</h3>
+   <div class="meta"><span class="pill">🕐 ${esc(time)}</span><span class="pill">📍 ${esc(s.distance)}</span><span class="pill">🔋 ${esc(s.battery)}</span></div>
+   <ul class="details">${s.details.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>
+   ${s.timer?`<div class="timer"><strong>⏱ ${esc(s.timer)}</strong>${esc(s.timerDetails)}</div>`:''}
+   <div class="edit-grid">
+    <label>Horário editável<input data-field="time" value="${esc(time)}"></label>
+    <label>Valor / bateria / custo<input data-field="value" value="${esc(value)}" placeholder="Ex.: 82% · 28,40 €"></label>
+   </div>
+   <label style="display:block;margin-top:12px">Notas no local<textarea data-field="note">${esc(note)}</textarea></label>
+   <div class="actions"><button class="validate" type="button">${done?'✓ Cumprida':'Validar'}</button><span class="status">${done?'✓ Cumprida às '+esc(doneAt):''}</span></div>
+  </article>`}).join('');
+ box.querySelectorAll('.stop').forEach(card=>{
+  const id=card.dataset.stop;
+  card.querySelectorAll('[data-field]').forEach(input=>input.addEventListener('input',()=>{state[id]=state[id]||{};state[id][input.dataset.field]=input.value;save()}));
+  card.querySelector('.validate').addEventListener('click',()=>{
+   state[id]=state[id]||{};state[id].done=!state[id].done;
+   state[id].doneAt=state[id].done?new Date().toLocaleTimeString('pt-PT',{hour:'2-digit',minute:'2-digit'}):'';
+   save();render(direction);
+  });
+ });
+}
+render('ida');render('volta');
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===btn));
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===btn.dataset.tab));
+ window.scrollTo({top:0,behavior:'smooth'});
+}));
+const fmt=n=>n.toLocaleString('pt-PT',{minimumFractionDigits:2,maximumFractionDigits:2});
+function updateCosts(){
+ let vals={};
+ document.querySelectorAll('[data-cost]').forEach(input=>{
+  const key=input.dataset.cost;
+  if(state.costs&&state.costs[key]!==undefined&&document.activeElement!==input)input.value=state.costs[key];
+  vals[key]=parseFloat(String(input.value).replace(',','.'))||0;
+  document.querySelector(`[data-out="${key}"]`).textContent=fmt(vals[key]);
+ });
+ const elec=vals.cargaIda+vals.cargaVolta, port=vals.portagemIda+vals.portagemVolta;
+ document.getElementById('totalEletricidade').textContent=fmt(elec);
+ document.getElementById('totalPortagens').textContent=fmt(port);
+ document.getElementById('totalViagem').textContent=fmt(elec+port);
+}
+document.querySelectorAll('[data-cost]').forEach(input=>input.addEventListener('input',()=>{
+ state.costs=state.costs||{};state.costs[input.dataset.cost]=input.value;save();updateCosts();
+}));
+updateCosts();
+</script>
+</body>
+</html>
